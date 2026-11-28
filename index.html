@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تطبيق استغفار</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&family=Amiri:wght@400;700&display=swap">
+<style>
+/* Layout: one calm centered column. Name, verse, two big download buttons, short install notes. */
+:root {
+  --bg: #F2F6F4;
+  --surface: #FFFFFF;
+  --fg: #12302B;
+  --muted: #4F6B65;
+  --line: #D5E2DD;
+  --accent: #0F6B5C;
+  --accent-fg: #FFFFFF;
+  --gold: #9A6F22;
+  --font-display: "Reem Kufi", "Tajawal", system-ui, sans-serif;
+  --font-body: "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-verse: "Amiri", "Traditional Arabic", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1917; --surface: #13261F; --fg: #E5F0EC; --muted: #9DB8B0;
+    --line: #234038; --accent: #5CC4AE; --accent-fg: #07201B; --gold: #D9B05F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1917; --surface: #13261F; --fg: #E5F0EC; --muted: #9DB8B0;
+  --line: #234038; --accent: #5CC4AE; --accent-fg: #07201B; --gold: #D9B05F;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+  padding-block: 3rem 2.5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 34rem; margin-inline: auto; display: flex; flex-direction: column; gap: 2.25rem; }
+header { text-align: center; display: flex; flex-direction: column; gap: 1rem; align-items: center; }
+.eyebrow { font-size: .85rem; letter-spacing: .04em; color: var(--muted); }
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 14vw, 5rem);
+  line-height: 1.1;
+  margin: 0;
+  color: var(--accent);
+  text-wrap: balance;
+}
+.verse {
+  font-family: var(--font-verse);
+  font-size: 1.45rem;
+  line-height: 2;
+  margin: 0;
+  color: var(--fg);
+  text-wrap: balance;
+}
+.verse small { display: block; font-family: var(--font-body); font-size: .8rem; color: var(--gold); line-height: 1.5; }
+.intro { margin: 0; color: var(--muted); max-width: 28rem; text-wrap: pretty; }
+.downloads { display: grid; gap: 1rem; }
+.dl {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  color: inherit; text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.dl:hover { border-color: var(--accent); transform: translateY(-2px); }
+.dl:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.dl .ico {
+  flex: none; width: 3rem; height: 3rem; border-radius: 50%;
+  background: var(--accent); color: var(--accent-fg);
+  display: grid; place-items: center;
+}
+.dl .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dl .label { font-weight: 700; font-size: 1.15rem; }
+.dl .sub { font-size: .88rem; color: var(--muted); }
+.dl .go { flex: none; font-weight: 700; color: var(--accent); font-size: .95rem; }
+.notes { border-top: 1px solid var(--line); padding-top: 1.5rem; display: grid; gap: .9rem; }
+.notes h2 { font-family: var(--font-display); font-size: 1.1rem; margin: 0; color: var(--gold); }
+.notes p { margin: 0; font-size: .95rem; color: var(--muted); text-wrap: pretty; }
+.notes b { color: var(--fg); }
+footer { text-align: center; font-size: .8rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .dl { transition: none; } .dl:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+
+<div class="page" dir="rtl" lang="ar">
+  <header>
+    <span class="eyebrow">تطبيق للهاتف</span>
+    <h1>استغفار</h1>
+    <p class="verse">فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا<small>سورة نوح، الآية 10</small></p>
+    <p class="intro">حمّل تطبيق استغفار على هاتفك واختر النسخة المناسبة لجهازك.</p>
+  </header>
+
+  <main class="downloads">
+    <a class="dl" id="dl-android" href="https://www.mediafire.com/file/hnq1xc01lauqjf6/%25D8%25A7%25D8%25B3%25D8%25AA%25D8%25BA%25D9%2581%25D8%25A7%25D8%25B1_v1.0%25282%2529.apk/file" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+      </span>
+      <span class="txt"><span class="label">تحميل للأندرويد</span><span class="sub">ملف APK، الإصدار 1.0</span></span>
+      <span class="go">تحميل</span>
+    </a>
+    <a class="dl" id="dl-iphone" href="https://abdulrhmanhafed-oss.github.io/-/" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+      </span>
+      <span class="txt"><span class="label">تحميل للآيفون</span><span class="sub">يفتح صفحة التثبيت</span></span>
+      <span class="go">فتح</span>
+    </a>
+  </main>
+
+  <section class="notes">
+    <h2>قبل التثبيت</h2>
+    <p><b>الأندرويد:</b> بعد التحميل افتح الملف وثبّته. قد يطلب منك الهاتف السماح بالتثبيت من هذا المصدر، فوافق على ذلك مرة واحدة.</p>
+    <p><b>الآيفون:</b> افتح الرابط من هاتفك واتبع الخطوات الظاهرة في الصفحة.</p>
+  </section>
+
+  <footer>جعلنا الله وإياكم من المستغفرين</footer>
+</div>
+</body>
+</html>
